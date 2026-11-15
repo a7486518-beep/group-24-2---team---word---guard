@@ -27,3 +27,7 @@ data/raw/
 Thumbs.db
 .idea/
 .vscode/
+
+# Данные приложения
+documents.json
+*.log

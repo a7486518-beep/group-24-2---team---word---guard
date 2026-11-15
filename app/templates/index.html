@@ -1,0 +1,100 @@
+<!DOCTYPE html><html lang="ru"><head>
+    <meta charset="UTF-8">
+    <title>Word Guard</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+            background: #f3f5f7;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #cccccc;
+        }
+
+        h1 {
+            color: #263238;
+        }
+
+        button {
+            padding: 10px 18px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        pre {
+            white-space: pre-wrap;
+            background: #f1f5f9;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        #result {
+            margin-top: 20px;
+        }
+    </style></head>
+
+<body>
+    <div class="card">
+        <h1>Word Guard</h1>
+
+        <p>
+            Загрузите текстовый документ для проверки.
+        </p>
+
+        <form id="document-form">
+            <input
+                type="file"
+                name="file"
+                accept=".txt,.docx,.pdf"
+                required
+            >
+
+            <button type="submit">
+                Проверить документ
+            </button>
+        </form>
+
+        <div id="result"></div>
+    </div>
+
+    <script>
+        const form = document.getElementById("document-form");
+        const result = document.getElementById("result");
+
+        form.addEventListener("submit", async function(event) {
+            event.preventDefault();
+
+            const formData = new FormData(form);
+
+            result.innerHTML = "Документ обрабатывается...";
+
+            const response = await fetch(
+                "/api/documents",
+                {
+                    method: "POST",
+                    body: formData
+                }
+            );
+
+            const data = await response.json();
+
+            result.innerHTML = `
+                <h2>Результат проверки</h2>
+                <pre>${JSON.stringify(data, null, 2)}</pre>
+            `;
+        });
+    </script></body></html>
