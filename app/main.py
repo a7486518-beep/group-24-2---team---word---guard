@@ -5,6 +5,7 @@ from fastapi.staticfiles import StaticFiles
 from app.extract import extract_text
 from app.parser import parse_document
 from app.storage import get_documents, save_document
+from app.llm import analyze_with_ollama
 
 
 app = FastAPI(
@@ -38,5 +39,6 @@ async def upload_document(
     document = parse_document(text)
 
     document["file_name"] = file.filename
+    document["ai_summary"] = analyze_with_ollama(text)
 
     return save_document(document)
